@@ -71,6 +71,10 @@ spec:
             # Replies to pods, Services, the Gateway and probes (all 10.42/10.43) leave on eth0.
             - name: FIREWALL_OUTBOUND_SUBNETS
               value: 10.42.0.0/16,10.43.0.0/16
+            # Off by default. Without it the server list only changes with the image,
+            # and PIA retires IPs until no server in SERVER_REGIONS answers.
+            - name: UPDATER_PERIOD
+              value: 24h
           # The health server listens on localhost only.
           startupProbe:
             exec:
