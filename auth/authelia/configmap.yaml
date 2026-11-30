@@ -43,6 +43,7 @@ data:
             - prowlarr.pvc.tools
             - qbit.pvc.tools
             - paste.pvc.tools
+            - home.pvc.tools
           policy: two_factor
           subject:
             - group:admins

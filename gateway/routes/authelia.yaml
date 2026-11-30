@@ -3,6 +3,15 @@ kind: HTTPRoute
 metadata:
   name: authelia
   namespace: authelia
+  annotations:
+    gethomepage.dev/enabled: "true"
+    gethomepage.dev/name: Authelia
+    gethomepage.dev/group: Ops
+    gethomepage.dev/weight: "40"
+    gethomepage.dev/icon: authelia.png
+    gethomepage.dev/description: login
+    gethomepage.dev/pod-selector: app=authelia
+    gethomepage.dev/siteMonitor: http://authelia.authelia.svc/api/health
 spec:
   parentRefs:
     - name: pvc-tools

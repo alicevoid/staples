@@ -1,0 +1,23 @@
+- kubernetes:
+    cluster:
+      show: true
+      cpu: true
+      memory: true
+      showLabel: true
+      label: cluster
+    nodes:
+      show: true
+      cpu: true
+      memory: true
+      showLabel: true
+
+- datetime:
+    format:
+      dateStyle: medium
+      timeStyle: short
+      hourCycle: h23
+
+# No latitude or longitude: the browser supplies its location.
+- openmeteo:
+    units: imperial
+    cache: 15

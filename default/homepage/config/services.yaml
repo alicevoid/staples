@@ -1,0 +1,97 @@
+# Most cards come from route annotations (gateway/routes/). Only what discovery cannot see is here.
+# Instance labels are node-exporter targets: 10.0.0.141 pharika, 10.0.0.65 ephara.
+
+- Servers:
+    - pharika:
+        icon: mdi-server
+        description: control plane, Gateway
+        widget:
+          type: prometheusmetric
+          url: http://prometheus-operated.monitoring.svc:9090
+          metrics:
+            - label: Uptime
+              query: time() - node_boot_time_seconds{instance="10.0.0.141:9100"}
+              format: { type: duration }
+            - label: Load
+              query: node_load1{instance="10.0.0.141:9100"}
+              format: { type: number, options: { maximumFractionDigits: 2 } }
+            - label: Memory
+              query: 100 * (1 - node_memory_MemAvailable_bytes{instance="10.0.0.141:9100"} / node_memory_MemTotal_bytes{instance="10.0.0.141:9100"})
+              format: { type: number, suffix: "%", options: { maximumFractionDigits: 0 } }
+            - label: Disk
+              query: 100 * (1 - node_filesystem_avail_bytes{instance="10.0.0.141:9100",mountpoint="/"} / node_filesystem_size_bytes{instance="10.0.0.141:9100",mountpoint="/"})
+              format: { type: number, suffix: "%", options: { maximumFractionDigits: 0 } }
+    - ephara:
+        icon: mdi-server
+        description: storage, media, Home Assistant
+        widget:
+          type: prometheusmetric
+          url: http://prometheus-operated.monitoring.svc:9090
+          metrics:
+            - label: Uptime
+              query: time() - node_boot_time_seconds{instance="10.0.0.65:9100"}
+              format: { type: duration }
+            - label: Load
+              query: node_load1{instance="10.0.0.65:9100"}
+              format: { type: number, options: { maximumFractionDigits: 2 } }
+            - label: Memory
+              query: 100 * (1 - node_memory_MemAvailable_bytes{instance="10.0.0.65:9100"} / node_memory_MemTotal_bytes{instance="10.0.0.65:9100"})
+              format: { type: number, suffix: "%", options: { maximumFractionDigits: 0 } }
+            - label: Disk
+              query: 100 * (1 - node_filesystem_avail_bytes{instance="10.0.0.65:9100",mountpoint="/"} / node_filesystem_size_bytes{instance="10.0.0.65:9100",mountpoint="/"})
+              format: { type: number, suffix: "%", options: { maximumFractionDigits: 0 } }
+    - tank:
+        icon: mdi-harddisk
+        description: ZFS mirror on ephara
+        widget:
+          type: prometheusmetric
+          url: http://prometheus-operated.monitoring.svc:9090
+          metrics:
+            # each dataset reports only its own usage, so the sum is the pool (without snapshots)
+            - label: Used
+              query: sum(node_filesystem_size_bytes{instance="10.0.0.65:9100",fstype="zfs",device=~"tank(/.*)?"} - node_filesystem_avail_bytes{instance="10.0.0.65:9100",fstype="zfs",device=~"tank(/.*)?"})
+              format: { type: bytes }
+            - label: Free
+              query: node_filesystem_avail_bytes{instance="10.0.0.65:9100",mountpoint="/data"}
+              format: { type: bytes }
+            - label: Online
+              query: node_zfs_zpool_state{zpool="tank",state="online"}
+              format: { type: text }
+            - label: ARC
+              query: node_zfs_arc_size{instance="10.0.0.65:9100"}
+              format: { type: bytes }
+    - Network:
+        icon: mdi-lan
+        description: br0 traffic
+        widget:
+          type: prometheusmetric
+          url: http://prometheus-operated.monitoring.svc:9090
+          metrics:
+            - label: pharika in
+              query: rate(node_network_receive_bytes_total{instance="10.0.0.141:9100",device="br0"}[5m])
+              format: { type: byterate }
+            - label: pharika out
+              query: rate(node_network_transmit_bytes_total{instance="10.0.0.141:9100",device="br0"}[5m])
+              format: { type: byterate }
+            - label: ephara in
+              query: rate(node_network_receive_bytes_total{instance="10.0.0.65:9100",device="br0"}[5m])
+              format: { type: byterate }
+            - label: ephara out
+              query: rate(node_network_transmit_bytes_total{instance="10.0.0.65:9100",device="br0"}[5m])
+              format: { type: byterate }
+
+# HA runs on ephara's host, not in a pod, so discovery would show it as "not found".
+- Home:
+    - Home Assistant:
+        icon: home-assistant.png
+        href: https://ha.pvc.tools
+        description: home automation
+        siteMonitor: http://homeassistant.homeassistant.svc:8123
+
+- Ops:
+    - Prometheus:
+        icon: prometheus.png
+        description: metrics (no route; open it in Grafana)
+        widget:
+          type: prometheus
+          url: http://prometheus-operated.monitoring.svc:9090
