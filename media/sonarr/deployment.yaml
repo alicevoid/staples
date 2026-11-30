@@ -1,5 +1,4 @@
-# sonarr: series manager: matches, renames and moves shows into /data/media/watch/shows.
-#   On ephara next to the media, gated by Authelia (sonarr.pvc.tools).
+# On ephara next to the media, gated by Authelia (sonarr.pvc.tools).
 #   Runs as its own UID with group media (2000), so files stay alice-readable and Jellyfin-readable.
 apiVersion: apps/v1
 kind: Deployment

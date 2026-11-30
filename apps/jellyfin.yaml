@@ -1,4 +1,3 @@
-# jellyfin: media server on ephara (watch.pvc.tools). Manifests in media/jellyfin.
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:

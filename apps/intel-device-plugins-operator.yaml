@@ -1,5 +1,4 @@
-# intel-device-plugins-operator: runs Intel's device plugins (the GPU plugin, apps/intel-gpu-plugin.yaml).
-#   Upstream chart + values in devices/intel-device-plugins. Needs cert-manager for its webhook.
+# Needs cert-manager for its webhook. The GPU plugin it runs is apps/intel-gpu-plugin.yaml.
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:

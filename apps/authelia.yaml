@@ -1,5 +1,4 @@
-# authelia: SSO login wall + OIDC provider (+ redis session store). Manifests in auth/authelia.
-#   Sync wave 1: after the apps it gates, before the gateway routes that call it.
+# Sync wave 1: after the apps it gates, before the gateway routes that call it.
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:

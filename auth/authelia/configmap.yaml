@@ -35,7 +35,6 @@ data:
           subject:
             - group:friends
             - group:admins
-        # admin UIs and paste: admins only
         - domain:
             - argocd.pvc.tools
             - hubble.pvc.tools
@@ -63,7 +62,6 @@ data:
           expiration: 1d       # without "remember me"
           remember_me: 3M
 
-    # brute-force lockout
     regulation:
       max_retries: 3
       find_time: 2m
