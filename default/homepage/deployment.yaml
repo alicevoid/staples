@@ -41,10 +41,12 @@ spec:
             httpGet:
               path: /api/healthcheck
               port: 3000
+            timeoutSeconds: 5
           livenessProbe:
             httpGet:
               path: /api/healthcheck
               port: 3000
+            timeoutSeconds: 5
             periodSeconds: 20
             failureThreshold: 6
           resources:
@@ -54,8 +56,10 @@ spec:
             limits:
               cpu: 500m
               memory: 384Mi
-          # one subPath per file: homepage writes missing config files and logs into /app/config
+          # /app/config must be writable: homepage exits if it cannot copy a missing default file
+          # (proxmox.yaml in v2.8.0) or write logs there. The files below are mounted over it.
           volumeMounts:
+            - { name: writable, mountPath: /app/config }
             - { name: config, mountPath: /app/config/settings.yaml, subPath: settings.yaml }
             - { name: config, mountPath: /app/config/widgets.yaml, subPath: widgets.yaml }
             - { name: config, mountPath: /app/config/services.yaml, subPath: services.yaml }
@@ -64,10 +68,9 @@ spec:
             - { name: config, mountPath: /app/config/docker.yaml, subPath: docker.yaml }
             - { name: config, mountPath: /app/config/custom.css, subPath: custom.css }
             - { name: config, mountPath: /app/config/custom.js, subPath: custom.js }
-            - { name: logs, mountPath: /app/config/logs }
       volumes:
         - name: config
           configMap:
             name: homepage-config
-        - name: logs
+        - name: writable
           emptyDir: {}
