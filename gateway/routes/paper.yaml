@@ -11,6 +11,34 @@ spec:
   hostnames:
     - paper.pvc.tools
   rules:
+    # The feedback form (default/paper/feedback.yaml). PathPrefix matches whole segments, so /fonts stays with nginx.
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /f
+      filters:
+        - type: ExternalAuth
+          externalAuth:
+            protocol: HTTP
+            backendRef:
+              name: authelia
+              namespace: authelia
+              port: 80
+            http:
+              path: /api/authz/ext-authz/
+              allowedHeaders:
+                - accept
+                - cookie
+                - proxy-authorization
+                - x-forwarded-proto
+              allowedResponseHeaders:
+                - Remote-User
+                - Remote-Groups
+                - Remote-Email
+                - Remote-Name
+      backendRefs:
+        - name: feedback
+          port: 8080
     - filters:
         - type: ExternalAuth
           externalAuth:

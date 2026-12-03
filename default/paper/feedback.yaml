@@ -1,0 +1,89 @@
+# The feedback form at paper.pvc.tools/f/<issue date> (feedback.py). It writes each answer into
+#   the vault on pharika, in projects-ai/newspaper/feedback/, as alice like livesync-bridge does.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: feedback
+  namespace: paper
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate   # one writer on the vault folder
+  selector:
+    matchLabels:
+      app: feedback
+  template:
+    metadata:
+      labels:
+        app: feedback
+    spec:
+      nodeSelector:
+        kubernetes.io/hostname: pharika   # the vault lives here
+      securityContext:
+        runAsUser: 1000   # alice, who owns the vault
+        runAsGroup: 100
+        runAsNonRoot: true
+      containers:
+        - name: feedback
+          image: python:3.13.18-alpine@sha256:9ef1a599f863231c3d91e941389bfdc4a2d6070557243d54df1a4e57015b960e
+          command: [ "python", "/app/feedback.py" ]
+          env:
+            - name: FEEDBACK_DIR
+              value: /feedback
+            # A POSIX rule, because the image has no tz database. Dates and times in the notes are local.
+            - name: TZ
+              value: PST8PDT,M3.2.0,M11.1.0
+            - name: PYTHONDONTWRITEBYTECODE
+              value: "1"
+          ports:
+            - containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            periodSeconds: 20
+            failureThreshold: 6
+          resources:
+            requests:
+              cpu: 5m
+              memory: 24Mi
+            limits:
+              cpu: 200m
+              memory: 64Mi
+          securityContext:
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: [ ALL ]
+          volumeMounts:
+            - name: app
+              mountPath: /app
+              readOnly: true
+            - name: feedback
+              mountPath: /feedback
+      volumes:
+        - name: app
+          configMap:
+            name: paper-feedback
+        # Only the feedback folder, never the rest of the vault. It must exist and belong to alice:
+        #   kubelet would create a missing one as root.
+        - name: feedback
+          hostPath:
+            path: /srv/vaults/mindvirus/projects-ai/newspaper/feedback
+            type: Directory
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: feedback
+  namespace: paper
+spec:
+  selector:
+    app: feedback
+  ports:
+    - port: 8080
+      targetPort: 8080

@@ -27,7 +27,8 @@ monitoring/
 default/
   memos/  karakeep/   user-facing apps (hand-written plain YAML)
   dumbpad/            notepad at paste.pvc.tools; kustomize builds its look (custom/) into a ConfigMap
-  paper/              newspaper reader pages at paper.pvc.tools: nginx over /data/media/news on tank, read-only
+  paper/              newspaper reader pages at paper.pvc.tools: nginx over /data/media/news on tank, read-only;
+                      the feedback form at /f/ writes to the vault on pharika
   homeassistant/      Service + EndpointSlice only: HA runs bare metal on ephara, outside the cluster
   obsidian-livesync/  CouchDB (placeholder + mindvirus vaults) + livesync-bridge, which
                       materializes mindvirus -> /srv/vaults/mindvirus on pharika (for Claude)

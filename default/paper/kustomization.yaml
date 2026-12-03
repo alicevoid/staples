@@ -1,4 +1,5 @@
 # Reader pages for the home newspaper (literate-invention): static files on tank, served by nginx.
+# The feedback form (feedback.py) shares the host under /f/.
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 namespace: paper
@@ -7,8 +8,12 @@ resources:
   - pv.yaml
   - deployment.yaml
   - service.yaml
+  - feedback.yaml
 configMapGenerator:
   # hashed name: a change restarts the pod
   - name: paper-nginx
     files:
       - default.conf
+  - name: paper-feedback
+    files:
+      - feedback.py
