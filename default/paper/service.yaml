@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: paper
+  namespace: paper
+spec:
+  type: ClusterIP
+  selector:
+    app: paper
+  ports:
+    - port: 8080
+      targetPort: 8080

@@ -35,7 +35,7 @@ data:
           subject:
             - group:friends
             - group:admins
-        # admin UIs and paste: admins only
+        # admin UIs, paste and paper: admins only
         - domain:
             - argocd.pvc.tools
             - hubble.pvc.tools
@@ -44,6 +44,7 @@ data:
             - prowlarr.pvc.tools
             - qbit.pvc.tools
             - paste.pvc.tools
+            - paper.pvc.tools
           policy: two_factor
           subject:
             - group:admins

@@ -1,0 +1,66 @@
+# paper: the newspaper's reader pages at paper.pvc.tools.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: paper
+  namespace: paper
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: paper
+  template:
+    metadata:
+      labels:
+        app: paper
+    spec:
+      nodeSelector:
+        pvc.tools/storage: "true"
+      securityContext:
+        runAsUser: 101   # the image's nginx user
+        runAsGroup: 101
+        supplementalGroups: [ 2000 ]   # media, which owns /data/media
+      containers:
+        - name: nginx
+          image: nginxinc/nginx-unprivileged:1.30.6-alpine@sha256:f5116ed4606f3eb015dd4a8e28cb9b351476dc0ad4bc6e9f93b19cec130cdf03
+          ports:
+            - containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 8080
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 8080
+            periodSeconds: 20
+            failureThreshold: 6
+          resources:
+            requests:
+              cpu: 5m
+              memory: 16Mi
+            limits:
+              cpu: 200m
+              memory: 64Mi
+          securityContext:
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+          volumeMounts:
+            - name: news
+              mountPath: /srv/news
+              readOnly: true
+            - name: conf
+              mountPath: /etc/nginx/conf.d
+              readOnly: true
+            - name: tmp   # pid and temp files (the image's nginx.conf)
+              mountPath: /tmp
+      volumes:
+        - name: news
+          persistentVolumeClaim:
+            claimName: paper-news
+            readOnly: true
+        - name: conf
+          configMap:
+            name: paper-nginx
+        - name: tmp
+          emptyDir: {}

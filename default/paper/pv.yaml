@@ -1,0 +1,41 @@
+# The newspaper's reader pages on ephara's pool (/data/media/news). athreos and the daily build
+#   write there; the pod only reads. Static local PV, bound only to paper-news (claimRef).
+#   Retain: deleting the PVC never touches the files.
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: paper-news
+spec:
+  capacity:
+    storage: 100Gi
+  accessModes:
+    - ReadWriteOnce
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: ""
+  claimRef:
+    namespace: paper
+    name: paper-news
+  local:
+    path: /data/media/news
+  nodeAffinity:
+    required:
+      nodeSelectorTerms:
+        - matchExpressions:
+            - key: kubernetes.io/hostname
+              operator: In
+              values:
+                - ephara
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: paper-news
+  namespace: paper
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: ""
+  volumeName: paper-news
+  resources:
+    requests:
+      storage: 100Gi

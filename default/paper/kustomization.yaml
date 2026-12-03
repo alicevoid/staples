@@ -1,0 +1,14 @@
+# Reader pages for the home newspaper (literate-invention): static files on tank, served by nginx.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: paper
+resources:
+  - namespace.yaml
+  - pv.yaml
+  - deployment.yaml
+  - service.yaml
+configMapGenerator:
+  # hashed name: a change restarts the pod
+  - name: paper-nginx
+    files:
+      - default.conf
