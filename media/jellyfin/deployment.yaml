@@ -1,5 +1,4 @@
-# jellyfin: media server at watch.pvc.tools, on ephara next to the media.
-#   Paths: /var/lib/jellyfin (data, config in config/), /var/cache/jellyfin, and /media/jellyWD
+# Paths: /var/lib/jellyfin (data, config in config/), /var/cache/jellyfin, and /media/jellyWD
 #   (read-only, /data/media/watch on ephara). Keep these paths: the database and item IDs depend on them.
 #   Hardware transcoding: the iGPU (QuickSync) through Intel's GPU device plugin.
 apiVersion: apps/v1

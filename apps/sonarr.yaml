@@ -1,4 +1,3 @@
-# sonarr: series manager: matches, renames and moves shows into /data/media/watch/shows. Manifests in media/sonarr.
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:

@@ -1,5 +1,4 @@
-# csi-driver-nfs: dynamic PVCs on ephara's ZFS pool over NFS (StorageClass nfs-ephara).
-#   Upstream chart + values in storage/csi-driver-nfs. For bulk files only: no SQLite on NFS.
+# StorageClass nfs-ephara, on ephara's ZFS pool. For bulk files only: no SQLite on NFS.
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:

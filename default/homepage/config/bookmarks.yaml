@@ -1,0 +1,27 @@
+# Router and printer work only from the LAN.
+- Network:
+    - Router:
+        - icon: mdi-router-wireless
+          href: http://10.0.0.1
+    - Printer:
+        - icon: mdi-printer
+          href: http://EPSON4FBEAC.local/PRESENTATION/BONJOUR
+    - Tailscale:
+        - icon: tailscale.png
+          href: https://login.tailscale.com/admin/machines
+    - Porkbun:
+        - icon: mdi-dns
+          href: https://porkbun.com/account/domainsSpeedy
+
+- Code:
+    - sutures:
+        - icon: github.png
+          href: https://github.com/alicevoid/sutures
+    - staples:
+        - icon: github.png
+          href: https://github.com/alicevoid/staples
+
+- Alerts:
+    - healthchecks.io:
+        - icon: healthchecks.png
+          href: https://healthchecks.io/

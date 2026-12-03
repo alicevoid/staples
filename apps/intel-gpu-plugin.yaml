@@ -1,6 +1,4 @@
-# intel-gpu-plugin: the GPU device plugin on ephara (resource gpu.intel.com/i915), for Jellyfin.
-#   Upstream chart + values in devices/intel-device-plugins. Wave 1: its GpuDevicePlugin needs the
-#   operator's CRD (wave 0).
+# Wave 1: its GpuDevicePlugin needs the operator's CRD (wave 0).
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:

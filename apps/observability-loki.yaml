@@ -1,5 +1,4 @@
-# loki: log storage (SingleBinary). Argo Helm app (upstream chart + values from this repo).
-#   releaseName must stay "loki" so Argo adopts the running StatefulSet instead of creating a
+# releaseName must stay "loki" so Argo adopts the running StatefulSet instead of creating a
 #   second one.
 apiVersion: argoproj.io/v1alpha1
 kind: Application

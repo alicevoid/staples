@@ -1,4 +1,3 @@
-# dumbpad: notepads at paste.pvc.tools.
 apiVersion: apps/v1
 kind: Deployment
 metadata:

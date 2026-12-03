@@ -34,6 +34,9 @@ spec:
       namespace: dumbpad
     - group: gateway.networking.k8s.io
       kind: HTTPRoute
+      namespace: homepage
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
       namespace: paper
   to:
     - group: ""

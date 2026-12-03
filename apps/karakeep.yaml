@@ -1,4 +1,3 @@
-# karakeep: bookmarks (web + meilisearch + chrome, 2 PVCs). Manifests in default/karakeep.
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:

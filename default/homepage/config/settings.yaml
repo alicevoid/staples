@@ -1,0 +1,20 @@
+title: pvc.tools
+theme: dark
+color: slate
+headerStyle: clean
+hideVersion: true
+
+# Group names must match the gethomepage.dev/group annotations on the routes.
+layout:
+  Servers:
+    style: row
+    columns: 4
+  Media:
+    style: row
+    columns: 3
+  Home:
+    style: row
+    columns: 3
+  Ops:
+    style: row
+    columns: 3

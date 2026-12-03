@@ -3,6 +3,15 @@ kind: HTTPRoute
 metadata:
   name: obsidian
   namespace: obsidian
+  annotations:
+    gethomepage.dev/enabled: "true"
+    gethomepage.dev/name: Obsidian LiveSync
+    gethomepage.dev/group: Home
+    gethomepage.dev/weight: "50"
+    gethomepage.dev/icon: obsidian.png
+    gethomepage.dev/description: CouchDB for LiveSync
+    gethomepage.dev/pod-selector: app=couchdb
+    gethomepage.dev/siteMonitor: http://couchdb.obsidian.svc:5984/_up
 spec:
   parentRefs:
     - name: pvc-tools

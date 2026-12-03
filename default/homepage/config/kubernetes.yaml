@@ -1,0 +1,3 @@
+mode: cluster
+gateway: true # discover HTTPRoutes with gethomepage.dev/* annotations
+traefik: false

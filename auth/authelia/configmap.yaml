@@ -35,7 +35,6 @@ data:
           subject:
             - group:friends
             - group:admins
-        # admin UIs, paste and paper: admins only
         - domain:
             - argocd.pvc.tools
             - hubble.pvc.tools
@@ -44,6 +43,7 @@ data:
             - prowlarr.pvc.tools
             - qbit.pvc.tools
             - paste.pvc.tools
+            - home.pvc.tools
             - paper.pvc.tools
           policy: two_factor
           subject:
@@ -64,7 +64,6 @@ data:
           expiration: 1d       # without "remember me"
           remember_me: 3M
 
-    # brute-force lockout
     regulation:
       max_retries: 3
       find_time: 2m

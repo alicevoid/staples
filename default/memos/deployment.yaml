@@ -1,4 +1,3 @@
-# memos: notes app. Data (sqlite + attachments) on the memos-data PVC.
 apiVersion: apps/v1
 kind: Deployment
 metadata:

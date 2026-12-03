@@ -1,8 +1,6 @@
 /* paste theme. Loads after DumbPad's CSS, so these rules win. */
 
-/* ==========================================================================================
-   PALETTES: to add one, copy a block with a new prefix, then point ACTIVE PALETTE at it
-   ========================================================================================== */
+/* Palettes. To add one, copy a block with a new prefix, then point the active palette at it. */
 :root {
     /* DumbPad default, light */
     --dpl_bg: #ffffff;
@@ -50,9 +48,7 @@
     --gutter: 0.75rem;
 }
 
-/* ==========================================================================================
-   ACTIVE PALETTE
-   ========================================================================================== */
+/* Active palette */
 html[data-theme="light"] {
     --bg-color: var(--sil_accent);
     --text-color: var(--sil_text);
@@ -87,16 +83,11 @@ html[data-theme="dark"] {
     --accent-color: var(--dpd_secondary);
 }
 
-/* ==========================================================================================
-   FONT
-   ========================================================================================== */
 body, body * {
     font-family: var(--font-mono) !important;
 }
 
-/* ==========================================================================================
-   SQUARE CORNERS, except real circles
-   ========================================================================================== */
+/* Square corners, except real circles */
 *, *::before, *::after {
     border-radius: 0 !important;
 }
@@ -107,9 +98,7 @@ body, body * {
     border-radius: 50% !important;
 }
 
-/* ==========================================================================================
-   LAYOUT: full-width header, editor fills the rest
-   ========================================================================================== */
+/* Full-width header; the editor fills the rest */
 .container {
     max-width: none !important;
     width: 100%;
@@ -146,17 +135,12 @@ main {
     box-shadow: none !important;
 }
 
-/* ==========================================================================================
-   TOOLTIPS
-   ========================================================================================== */
 .tooltip {
     background-color: var(--textarea-bg);
     border: 1px solid var(--accent-color);
 }
 
-/* ==========================================================================================
-   NOTEPAD PICKER (select.js)
-   ========================================================================================== */
+/* Notepad picker, drawn by select.js */
 #notepad-selector {
     display: none !important;
 }
