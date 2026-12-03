@@ -117,7 +117,7 @@ def form(issue: str, saved: bool) -> bytes:
     for key, label, hint in COMMENTS:
         parts.append(
             f'<label class="comment">{html.escape(label)}<span class="hint">{html.escape(hint)}</span>'
-            f'<textarea name="c_{key}" maxlength="{MAX_FIELD}"></textarea></label>'
+            f'<textarea name="c_{key}" maxlength="{MAX_FIELD}" spellcheck="true" autocorrect="on" autocapitalize="sentences"></textarea></label>'
         )
     parts.append("<button type=\"submit\">Send</button></form>")
     return page(f"Feedback · {issue}", "".join(parts))
@@ -201,7 +201,9 @@ class Handler(BaseHTTPRequestHandler):
         self.send(303, location=f"/f/{issue}?saved=1")
 
     def log_message(self, fmt: str, *args) -> None:
-        # Paths and status only; form bodies never reach the log.
+        # Paths and status only; form bodies never reach the log. Probes would drown the rest.
+        if self.path == "/healthz":
+            return
         print(f"{self.command} {urlsplit(self.path).path} {args[1] if len(args) > 1 else ''}", flush=True)
 
 
